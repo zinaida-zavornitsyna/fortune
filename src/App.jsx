@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import useLocalStorage from "./hooks/useLocalStorage";
 import Wheel from "./components/Wheel";
 import History from "./components/History";
-import "./styles/App.scss";
+// import "./styles/App.scss";
 
 function App() {
   const [history, setHistory] = useLocalStorage("wheelHistory", []);
@@ -24,10 +24,7 @@ function App() {
       setStats(prev => ({
         ...prev,
         todayAttempts: 0,
-        lastResetDate: today
-      }));
-      setAttemptsLeft(5);
-      setIsLimitExceeded(false);
+        
     } else {
       const remaining = 5 - stats.todayAttempts;
       setAttemptsLeft(remaining);
@@ -65,7 +62,6 @@ function App() {
     
     if (newAttemptsLeft <= 0) {
       setIsLimitExceeded(true);
-      showNotification('Дневной лимит попыток исчерпан!', 'error');
     }
   };
 

@@ -51,7 +51,6 @@ const History = ({ history, stats, onClearHistory }) => {
                 </span>
                 <span className="history-prize">{item.prize}</span>
                 <span className="history-result">
-                  {/* { тут напишите условие в формате  условие ? выражение1 : выражение2 } */}
                 </span>
               </div>
             ))}
